@@ -354,3 +354,107 @@ section { padding: var(--space) 0; }
 }
 .nav__link { white-space: nowrap; }
 @media (min-width: 1025px) and (max-width: 1400px) { .nav { gap: 22px; } .logo { font-size: 30px; } }
+
+/* =========================================================
+   Design normalisation — one rhythm for the whole page
+   ========================================================= */
+:root { --space: 128px; --num-col: 120px; --gap: 24px; --text: 17px; --small: 15px; }
+
+/* section rhythm & dividers */
+section { padding: var(--space) 0; }
+.hero { padding: 0; }
+.quote { padding: 140px 20px; }
+.about, .limits, .method, .services, .education { border-bottom: 1px solid var(--black); }
+.about { padding: var(--space) 0; }
+.about .about__inner { align-items: stretch; }
+
+/* headings: one scale */
+.section__title, .services__title, .topics-block__title, .about__title {
+  font-family: var(--head); font-weight: 300; text-transform: uppercase;
+  font-size: clamp(36px, 3.4vw, 50px); letter-spacing: 3px; line-height: 1.08; margin-bottom: 56px;
+}
+.split .section__title, .split .subtitle { margin-bottom: 0; }
+.subtitle { font-family: var(--head); font-weight: 300; text-transform: uppercase; font-size: clamp(26px, 2.4vw, 34px); letter-spacing: 2px; line-height: 1.15; }
+.topics-block__title { margin-bottom: 12px; }
+.topics-block .quote__author { margin: 0 0 56px; }
+
+/* body copy: one size, one line-height */
+.text, .split__text p, .about__text p { font-size: var(--text); line-height: 1.75; }
+.about__text p { max-width: 520px; }
+.split__text { gap: 18px; max-width: 640px; }
+.rows__item p, .services__info p, .steps p, .topics-block__item p, .faq__list details p { font-size: var(--small); line-height: 1.65; }
+.facts li, .limits__list li { font-size: 16px; line-height: 1.6; }
+
+/* two-column intro blocks */
+.split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 80px; margin-bottom: 56px; align-items: start; }
+
+/* numbered lists share one number column */
+.rows__item, .services__item { grid-template-columns: var(--num-col) 1fr auto; column-gap: var(--gap); padding: 28px 0; }
+.rows__item { grid-template-columns: var(--num-col) 1fr; }
+.faq__list summary { grid-template-columns: var(--num-col) 1fr 28px; column-gap: var(--gap); padding: 26px 0; font-size: 26px; }
+.faq__list details p { padding: 0 52px 26px calc(var(--num-col) + var(--gap)); }
+.rows__item > span, .services__item > span, .faq__list summary span { font-family: var(--head); font-size: 20px; color: var(--walnut); }
+.rows__item h3, .services__info h3 { font-size: 28px; font-weight: 300; line-height: 1.2; }
+.services__price { font-family: var(--head); font-size: 26px; white-space: nowrap; }
+.services__rule { margin-top: 40px; font-size: var(--small); line-height: 1.7; padding-left: calc(var(--num-col) + var(--gap)); max-width: none; }
+
+/* steps */
+.steps { gap: 48px; }
+.steps li { padding-top: 28px; }
+.steps h4 { font-size: 20px; letter-spacing: 1.5px; line-height: 1.3; margin: 12px 0 12px; }
+.split--method { margin: 112px 0 48px; }
+
+/* topics cards */
+.topics-block__grid { gap: 24px; }
+.topics-block__item { padding: 32px; min-height: 190px; }
+.topics-block__item h3 { font-size: 23px; letter-spacing: 1.5px; }
+.topics-block__note { margin-top: 48px; }
+
+/* limits */
+.limits__list { column-gap: 64px; }
+.limits__list li { padding: 20px 0 20px 34px; }
+
+/* about block */
+.text__bottom { margin-top: 56px; gap: 0; }
+.text__title { font-size: 22px; letter-spacing: 2.5px; margin-bottom: 18px; }
+.facts li { padding: 14px 0 14px 28px; }
+.text__bottom .btn { margin-top: 28px; }
+.arrow--small { display: none; }
+
+/* certificates */
+.certs-slider { margin-top: 64px; }
+
+/* contacts: same serif voice as the rest */
+.contacts__quote { font-family: var(--head); font-weight: 300; font-size: clamp(28px, 3vw, 44px); letter-spacing: 2px; line-height: 1.25; }
+.contacts .quote__author { margin: 28px 0 44px; }
+.contacts__btn { margin-top: 44px; }
+
+@media (max-width: 1024px) {
+  :root { --space: 72px; --num-col: 56px; --gap: 14px; --text: 16px; }
+  .quote { padding: 72px 20px 88px; }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-bottom: 36px; }
+  .section__title, .services__title, .topics-block__title, .about__title { font-size: 32px; letter-spacing: 2px; margin-bottom: 36px; }
+  .split .section__title { margin-bottom: 0; }
+  .topics-block .quote__author { margin-bottom: 32px; }
+  .faq__list summary { font-size: 20px; grid-template-columns: var(--num-col) 1fr 22px; }
+  .faq__list details p { padding: 0 0 22px calc(var(--num-col) + var(--gap)); }
+  .rows__item h3, .services__info h3 { font-size: 23px; }
+  .services__item { grid-template-columns: var(--num-col) 1fr; }
+  .services__price { grid-column: 2; font-size: 22px; }
+  .services__rule { padding-left: 0; }
+  .steps { gap: 32px; }
+  .split--method { margin: 64px 0 32px; }
+  .limits__list { column-gap: 0; }
+  .about { padding: 0 0 var(--space); }
+  .text__bottom { margin-top: 36px; }
+}
+/* two-column intros share the About grid: right column starts on the same line */
+.split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 1024px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.services__item, .rows__item { align-items: baseline; }
+.rows--years .rows__item > span { white-space: nowrap; }
+@media (max-width: 1024px) {
+  :root { --num-col: 72px; }
+  .rows--years .rows__item > span { font-size: 16px; }
+}
+.limits__list { column-gap: 80px; } @media (max-width: 1024px) { .limits__list { column-gap: 0; } }
