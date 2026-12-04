@@ -649,3 +649,11 @@ h1, h2, h3, h4, .section__title, .services__title, .topics-block__title, .about_
   .about__image::before { inset: 10px -8px -10px 8px; }
   .hero__image::after { display: none; }
 }
+/* mobile: slightly smaller photos with breathing room */
+@media (max-width: 1024px) {
+  .hero__image { height: min(82svh, 720px); min-height: 480px; }
+  .about__image { width: 86%; height: 400px; margin: 48px auto 0 0; }
+}
+@media (max-width: 600px) {
+  .about__image { height: 360px; }
+}
