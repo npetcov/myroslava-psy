@@ -148,25 +148,76 @@
   });
 })();
 
-// music: official YouTube player in a mini panel; nothing loads or plays until the visitor clicks
+// music: original soft ambient generated with the Web Audio API (no audio files, no copyright issues)
 (() => {
   const btn = document.getElementById('musicBtn');
-  const panel = document.getElementById('musicPanel');
-  if (!btn || !panel) return;
-  const frameBox = panel.querySelector('.music-panel__frame');
-  const open = () => {
-    const id = panel.dataset.video;
-    frameBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${panel.dataset.title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    panel.hidden = false;
-    btn.classList.add('is-playing');
-    btn.setAttribute('aria-expanded', 'true');
+  if (!btn || !(window.AudioContext || window.webkitAudioContext)) { if (btn) btn.hidden = true; return; }
+  let ctx, master, timer, playing = false;
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  // gentle progression: Fmaj7 – Am7 – Cmaj7 – G6 (midi notes)
+  const chords = [[53, 57, 60, 64], [57, 60, 64, 67], [48, 55, 59, 64], [55, 59, 62, 64]];
+  const sparkle = [72, 74, 76, 79, 81, 84];
+  const CHORD_SEC = 9;
+
+  const build = () => {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400; lp.Q.value = .3;
+    // soft reverb from a generated impulse
+    const verb = ctx.createConvolver(); const len = ctx.sampleRate * 4.5;
+    const ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+    verb.buffer = ir;
+    const dry = ctx.createGain(); dry.gain.value = .55; const wet = ctx.createGain(); wet.gain.value = .75;
+    lp.connect(dry).connect(master); lp.connect(verb).connect(wet).connect(master);
+    master.connect(ctx.destination);
+    master.bus = lp;
   };
-  const close = () => {
-    frameBox.innerHTML = '';            // removing the player stops the music
-    panel.hidden = true;
-    btn.classList.remove('is-playing');
-    btn.setAttribute('aria-expanded', 'false');
+
+  const pad = (notes, t) => {
+    notes.forEach((n, k) => {
+      [0, 7].forEach(det => {
+        const o = ctx.createOscillator(); o.type = det ? 'triangle' : 'sine';
+        o.frequency.value = hz(n); o.detune.value = det * (k % 2 ? 1 : -1);
+        const g = ctx.createGain(); const peak = (det ? .018 : .045) / (1 + k * .15);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + 3.5);
+        g.gain.setValueAtTime(peak, t + CHORD_SEC - 1); g.gain.linearRampToValueAtTime(0, t + CHORD_SEC + 3);
+        o.connect(g).connect(master.bus); o.start(t); o.stop(t + CHORD_SEC + 3.2);
+      });
+    });
+    // two quiet, slow "bell" notes per chord
+    [1.5, 5.2].forEach(off => {
+      const o = ctx.createOscillator(); o.type = 'sine';
+      o.frequency.value = hz(sparkle[Math.floor(Math.random() * sparkle.length)]);
+      const g = ctx.createGain(); const s = t + off + Math.random();
+      g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(.022, s + .04); g.gain.exponentialRampToValueAtTime(.0001, s + 4);
+      o.connect(g).connect(master.bus); o.start(s); o.stop(s + 4.2);
+    });
   };
-  btn.addEventListener('click', () => (panel.hidden ? open() : close()));
-  panel.querySelector('.music-panel__close').addEventListener('click', close);
+
+  let step = 0, next = 0;
+  const schedule = () => {
+    while (next < ctx.currentTime + 2) { pad(chords[step % chords.length], next); next += CHORD_SEC; step++; }
+  };
+
+  const start = async () => {
+    if (!ctx) build();
+    await ctx.resume();
+    next = Math.max(next, ctx.currentTime + .05);
+    schedule(); timer = setInterval(schedule, 500);
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(.9, ctx.currentTime + 3);
+    playing = true; btn.classList.add('is-playing'); btn.setAttribute('aria-pressed', 'true');
+  };
+  const stop = () => {
+    playing = false; btn.classList.remove('is-playing'); btn.setAttribute('aria-pressed', 'false');
+    clearInterval(timer);
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.8);
+    setTimeout(() => { if (!playing) { ctx.suspend(); next = 0; } }, 2000);
+  };
+  btn.addEventListener('click', () => (playing ? stop() : start()));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stop(); });
 })();
