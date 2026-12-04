@@ -551,3 +551,10 @@ section { padding: var(--space) 0; }
 /* 10th topic spans the full row so the grid stays even */
 .topics-block__item--wide { grid-column: 1 / -1; min-height: 0; }
 @media (min-width: 1025px) and (max-width: 1200px) { .topics-block__item--wide { grid-column: auto; } }
+/* 10 topics: rows of 3 + 3 + 2 + 2 so every card stays proportional */
+@media (min-width: 1201px) {
+  .topics-block__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .topics-block__item { grid-column: span 2; }
+  .topics-block__item:nth-child(n+7) { grid-column: span 3; }
+  .topics-block__item p { max-width: 420px; }
+}
