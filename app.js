@@ -109,3 +109,32 @@
   window.addEventListener('load', render);
   render();
 })();
+
+// FAQ: smooth height animation for <details>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.faq__list details').forEach(d => {
+    const summary = d.querySelector('summary');
+    const body = d.querySelector('.faq__answer');
+    if (!summary || !body) return;
+    let anim = null;
+    summary.addEventListener('click', e => {
+      if (reduce) return;
+      e.preventDefault();
+      if (anim && d.classList.contains('is-closing')) { anim.cancel(); anim = null; return; } // re-open mid-close
+      if (anim) anim.cancel();
+      if (!d.open) {
+        d.open = true;
+        const h = body.scrollHeight;
+        anim = body.animate([{ height: '0px' }, { height: h + 'px' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+        anim.onfinish = () => { anim = null; };
+      } else {
+        d.classList.add('is-closing');
+        const h = body.offsetHeight;
+        anim = body.animate([{ height: h + 'px' }, { height: '0px' }], { duration: 320, easing: 'ease-in' });
+        anim.onfinish = () => { d.open = false; d.classList.remove('is-closing'); anim = null; };
+        anim.oncancel = () => d.classList.remove('is-closing');
+      }
+    });
+  });
+})();
