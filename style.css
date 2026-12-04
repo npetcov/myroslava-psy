@@ -529,3 +529,14 @@ section { padding: var(--space) 0; }
   .services__info .services__price--mobile { display: block; margin-top: 10px; opacity: 1; font-size: 22px; }
   .game__body { margin-left: calc(-1 * (var(--num-col) + var(--gap))); }
 }
+
+/* limits: compact list (less vertical space) */
+.limits .split { margin-bottom: 28px; align-items: end; }
+.limits .split__text p { margin: 0; }
+.limits__list li { padding: 11px 0 11px 28px; font-size: var(--small); line-height: 1.5; }
+.limits__list li::before { top: 9px; font-size: 17px; }
+@media (max-width: 1024px) {
+  .limits .split { margin-bottom: 18px; }
+  .limits__list li { padding: 9px 0 9px 24px; font-size: 14.5px; }
+  .limits__list li::before { top: 7px; }
+}
