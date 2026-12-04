@@ -299,7 +299,7 @@ section { padding: var(--space) 0; }
 .photo--hero { object-position: center 18%; filter: contrast(1.03) brightness(.97); }
 .photo--about { object-position: center 85%; }
 .topics-block::before {
-  background: url("assets/photos/myroslava-sm.jpg") center 25% / cover no-repeat;
+  background: url("assets/photos/myroslava-1.jpg") center 30% / cover no-repeat;
   opacity: .35;
 }
 .topics-block::after { content: ''; position: absolute; inset: 0; background: rgba(28, 28, 27, .78); }
@@ -540,3 +540,14 @@ section { padding: var(--space) 0; }
   .limits__list li { padding: 9px 0 9px 24px; font-size: 14.5px; }
   .limits__list li::before { top: 7px; }
 }
+
+/* contacts: intro line + quote in sentence case (longer text) */
+.contacts__inner { max-width: 820px; }
+.contacts__intro { font-size: var(--text); line-height: 1.75; opacity: .75; max-width: 620px; margin: 0 auto 26px; }
+.contacts__quote { text-transform: none; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.32; letter-spacing: .3px; }
+@media (max-width: 1024px) { .contacts__quote { font-size: 24px; } .contacts__intro { font-size: 16px; } }
+.photo--about { object-position: 40% 45%; }
+@media (max-width: 1024px) { .about__image { height: 520px; } .photo--about { object-position: 35% 40%; } }
+/* 10th topic spans the full row so the grid stays even */
+.topics-block__item--wide { grid-column: 1 / -1; min-height: 0; }
+@media (min-width: 1025px) and (max-width: 1200px) { .topics-block__item--wide { grid-column: auto; } }
