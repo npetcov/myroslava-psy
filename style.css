@@ -679,3 +679,36 @@ h1, h2, h3, h4, .section__title, .services__title, .topics-block__title, .about_
 .faq__list summary::after { transition: transform .35s ease; }
 .faq__list summary { transition: color .3s; }
 .faq__list summary:hover { color: var(--walnut); }
+
+/* music button + mini player (official YouTube embed, plays only after a click) */
+.music-btn {
+  position: fixed; left: 20px; bottom: 20px; z-index: 90;
+  display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 14px;
+  background: rgba(28, 28, 27, .82); color: #f2efe9; border-radius: 999px;
+  backdrop-filter: blur(6px); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .5); transition: background .3s, transform .3s;
+}
+.music-btn:hover { background: var(--walnut); transform: translateY(-2px); }
+.music-btn__eq { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+.music-btn__eq i { width: 2px; height: 4px; background: currentColor; border-radius: 1px; }
+.music-btn.is-playing .music-btn__eq i { animation: eq 1s ease-in-out infinite; }
+.music-btn.is-playing .music-btn__eq i:nth-child(2) { animation-delay: .2s; }
+.music-btn.is-playing .music-btn__eq i:nth-child(3) { animation-delay: .4s; }
+@keyframes eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+.music-panel {
+  position: fixed; left: 20px; bottom: 72px; z-index: 91; width: min(356px, calc(100vw - 40px));
+  background: #1c1c1b; color: #f2efe9; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .6);
+  border: 1px solid rgba(255, 255, 255, .08);
+}
+.music-panel[hidden] { display: none; }
+.music-panel__bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 14px; font-family: var(--head); font-size: 17px; letter-spacing: .5px; }
+.music-panel__close { color: #f2efe9; font-size: 24px; line-height: 1; width: 32px; height: 32px; opacity: .7; }
+.music-panel__close:hover { opacity: 1; }
+.music-panel__frame { height: 200px; background: #000; }
+.music-panel__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 600px) {
+  .music-btn { left: 12px; bottom: 12px; padding: 9px 13px 9px 12px; }
+  .music-btn__text { display: none; }
+  .music-panel { left: 12px; bottom: 60px; width: calc(100vw - 24px); }
+}
+@media (prefers-reduced-motion: reduce) { .music-btn.is-playing .music-btn__eq i { animation: none; height: 10px; } }

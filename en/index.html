@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Commissioner:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=743e7ea9">
+  <link rel="stylesheet" href="../style.css?v=c4d46904">
 </head>
 <body>
 
@@ -287,11 +287,20 @@
 
 </main>
 
+<!-- MUSIC (official YouTube player, starts only on click) -->
+<button class="music-btn" id="musicBtn" type="button" aria-label="Play music" aria-expanded="false" aria-controls="musicPanel">
+  <span class="music-btn__eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="music-btn__text">Music</span>
+</button>
+<div class="music-panel" id="musicPanel" hidden data-video="_WcWHZc8s2I" data-title="Music player from YouTube">
+  <div class="music-panel__bar"><span>Sade — No Ordinary Love</span><button class="music-panel__close" type="button" aria-label="Close player">×</button></div>
+  <div class="music-panel__frame"></div>
+</div>
+
 <dialog class="lightbox" id="lightbox">
   <button class="lightbox__close" aria-label="Close">×</button>
   <img alt="">
 </dialog>
 
-<script src="../app.js?v=743e7ea9"></script>
+<script src="../app.js?v=c4d46904"></script>
 </body>
 </html>

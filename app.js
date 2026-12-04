@@ -106,8 +106,17 @@
   let raf = null;
   track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = null; render(); }); }, { passive: true });
   window.addEventListener('resize', render);
-  window.addEventListener('load', render);
-  render();
+  // start from the middle certificate (instantly, without the scroll animation)
+  const mid = Math.floor(cards.length / 2);
+  const centre = () => {
+    track.style.scrollBehavior = 'auto';
+    track.scrollLeft = centreOf(cards[mid]) - track.clientWidth / 2;
+    track.style.scrollBehavior = '';
+    render();
+  };
+  centre();
+  window.addEventListener('load', () => { if (Math.abs(track.scrollLeft - (centreOf(cards[mid]) - track.clientWidth / 2)) > 2 && active <= 1) centre(); else render(); });
+  [mid - 2, mid - 1, mid + 1, mid + 2].forEach(k => { const img = cards[k] && cards[k].querySelector('img'); if (img) img.loading = 'eager'; });
 })();
 
 // FAQ: smooth height animation for <details>
@@ -137,4 +146,27 @@
       }
     });
   });
+})();
+
+// music: official YouTube player in a mini panel; nothing loads or plays until the visitor clicks
+(() => {
+  const btn = document.getElementById('musicBtn');
+  const panel = document.getElementById('musicPanel');
+  if (!btn || !panel) return;
+  const frameBox = panel.querySelector('.music-panel__frame');
+  const open = () => {
+    const id = panel.dataset.video;
+    frameBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${panel.dataset.title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    panel.hidden = false;
+    btn.classList.add('is-playing');
+    btn.setAttribute('aria-expanded', 'true');
+  };
+  const close = () => {
+    frameBox.innerHTML = '';            // removing the player stops the music
+    panel.hidden = true;
+    btn.classList.remove('is-playing');
+    btn.setAttribute('aria-expanded', 'false');
+  };
+  btn.addEventListener('click', () => (panel.hidden ? open() : close()));
+  panel.querySelector('.music-panel__close').addEventListener('click', close);
 })();
