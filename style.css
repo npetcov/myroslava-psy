@@ -558,3 +558,8 @@ section { padding: var(--space) 0; }
   .topics-block__item:nth-child(n+7) { grid-column: span 3; }
   .topics-block__item p { max-width: 420px; }
 }
+/* limits: every item in the two-column list keeps the same width */
+.limits__list li:last-child { grid-column: auto; }
+.limits .split { margin-bottom: 36px; }
+@media (max-width: 1024px) { .limits .split { margin-bottom: 20px; } }
+@media (min-width: 1025px) { .limits__list li:nth-child(6) { border-bottom: 1px solid var(--greige); } }
