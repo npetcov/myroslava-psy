@@ -485,3 +485,47 @@ section { padding: var(--space) 0; }
   .intro__lead, .intro__text, .intro .quote__author { grid-column: 1; grid-row: auto; }
   .intro__text { margin-top: 28px; }
 }
+
+/* block 1 — about lead */
+.about__lead { font-family: var(--head); font-weight: 300; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.32; margin-bottom: 28px; max-width: 540px; }
+.about .text__bottom { margin-top: 44px; }
+.about .text__bottom .quote__author { margin: 0; text-align: left; }
+
+/* block 6 — professional basis */
+.opora { border-bottom: 1px solid var(--black); }
+.opora .facts li { font-size: var(--text); line-height: 1.6; padding: 16px 0 16px 30px; }
+.opora__btn { margin-top: 36px; }
+
+/* block 4 — game service */
+.game { margin-top: 18px; }
+.game__toggle { list-style: none; cursor: pointer; padding: 10px 24px; font-size: 13px; }
+.game__toggle::-webkit-details-marker { display: none; }
+.game__less, .game[open] .game__more { display: none; }
+.game[open] .game__less { display: inline; }
+.game__body { margin-top: 28px; max-width: 720px; }
+.game__body p { font-size: var(--text); line-height: 1.75; opacity: 1; margin-bottom: 18px; }
+.game__body h4 { font-family: var(--head); font-weight: 400; font-size: 22px; text-transform: uppercase; letter-spacing: 2px; margin: 28px 0 14px; }
+.game__list li { position: relative; padding: 12px 0 12px 28px; border-top: 1px solid var(--greige); font-size: var(--text); line-height: 1.65; }
+.game__list li:last-child { border-bottom: 1px solid var(--greige); margin-bottom: 22px; }
+.game__list li::before { content: '—'; position: absolute; left: 0; color: var(--walnut); }
+.game__list strong, .services__rule strong { font-weight: 500; }
+.game__formats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 26px 0 16px; }
+.game__format { border: 1px solid var(--greige); padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; }
+.game__format span { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--walnut); }
+.game__format strong { font-family: var(--head); font-weight: 400; font-size: 32px; }
+.game__format em { font-style: normal; font-size: var(--small); opacity: .7; }
+.game__place { font-family: var(--head); font-size: 20px !important; letter-spacing: 1.5px; text-transform: uppercase; }
+.game__body .btn { margin-top: 6px; }
+.services__item--game, .services__item:has(.game) { align-items: start; }
+.services__item:has(.game) > span, .services__item:has(.game) .services__price { padding-top: 4px; }
+@media (max-width: 1024px) {
+  .about__lead { font-size: 23px; }
+  .game__formats { grid-template-columns: 1fr; }
+  .opora .facts li { font-size: 16px; }
+}
+.services__price--mobile { display: none; }
+@media (max-width: 1024px) {
+  .services__price--desk { display: none; }
+  .services__info .services__price--mobile { display: block; margin-top: 10px; opacity: 1; font-size: 22px; }
+  .game__body { margin-left: calc(-1 * (var(--num-col) + var(--gap))); }
+}
