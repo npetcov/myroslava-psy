@@ -640,3 +640,12 @@ h1, h2, h3, h4, .section__title, .services__title, .topics-block__title, .about_
 .hero::before, .hero::after { display: none; }
 @media (max-width: 1024px) { .hero__content h1 span { color: rgba(255, 255, 255, .85); } }
 .education .certs-slider { margin-top: 8px; }
+/* mobile: keep the two photos apart: hero photo → About text → About photo */
+@media (max-width: 1024px) {
+  .about { padding: var(--space) 0; }
+  .about__inner { display: flex; flex-direction: column; }
+  .about__content { order: 1; }
+  .about__image { order: 2; margin-top: 40px; height: 460px; }
+  .about__image::before { inset: 10px -8px -10px 8px; }
+  .hero__image::after { display: none; }
+}
