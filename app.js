@@ -148,25 +148,57 @@
   });
 })();
 
-// music: official YouTube player (HozierVEVO) in a mini panel; nothing loads or plays until the visitor clicks
+// music: calm playlist chosen by Myroslava (Pixabay tracks). Browsers only allow sound after a user
+// gesture, so it starts on the visitor's first tap / click / key press anywhere on the page.
 (() => {
   const btn = document.getElementById('musicBtn');
-  const panel = document.getElementById('musicPanel');
-  if (!btn || !panel) return;
-  const frameBox = panel.querySelector('.music-panel__frame');
-  const open = () => {
-    const id = panel.dataset.video;
-    frameBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${panel.dataset.title}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-    panel.hidden = false;
-    btn.classList.add('is-playing');
-    btn.setAttribute('aria-expanded', 'true');
+  if (!btn) return;
+  const base = btn.closest('html').lang === 'en' ? '../' : '';
+  const tracks = ['atlasaudio-calm-meditation-630762', 'atlasaudio-relaxing-631943', 'nastelbom-emotional-piano-606704', 'atlasaudio-romantic-631947', 'leberch-differently-slowed-reverb-615167']
+    .map(n => `${base}assets/music/${n}.m4a`);
+  const VOL = 0.35;
+  const audio = new Audio();
+  audio.preload = 'none';
+  let i = 0, playing = false, fadeTimer = null;
+  const store = { get: () => { try { return sessionStorage.getItem('music-off'); } catch (e) { return null; } },
+                  set: v => { try { v ? sessionStorage.setItem('music-off', '1') : sessionStorage.removeItem('music-off'); } catch (e) {} } };
+
+  const fadeTo = (target, ms, done) => {
+    clearInterval(fadeTimer);
+    const steps = Math.max(1, Math.round(ms / 50)), start = audio.volume, d = (target - start) / steps;
+    let n = 0;
+    fadeTimer = setInterval(() => { n++; audio.volume = Math.min(1, Math.max(0, start + d * n)); if (n >= steps) { clearInterval(fadeTimer); done && done(); } }, 50);
   };
-  const close = () => {
-    frameBox.innerHTML = '';            // removing the player stops the music
-    panel.hidden = true;
-    btn.classList.remove('is-playing');
-    btn.setAttribute('aria-expanded', 'false');
+  const setUi = on => { btn.classList.toggle('is-playing', on); btn.setAttribute('aria-pressed', String(on)); };
+
+  const play = () => {
+    if (!audio.src) audio.src = tracks[i];
+    audio.volume = 0;
+    audio.play().then(() => { playing = true; setUi(true); fadeTo(VOL, 2500); }).catch(() => {});
   };
-  btn.addEventListener('click', () => (panel.hidden ? open() : close()));
-  panel.querySelector('.music-panel__close').addEventListener('click', close);
+  const pause = () => {
+    playing = false; setUi(false);
+    fadeTo(0, 900, () => audio.pause());
+  };
+  audio.addEventListener('ended', () => { i = (i + 1) % tracks.length; audio.src = tracks[i]; audio.play().catch(() => {}); });
+
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (playing) { pause(); store.set(true); } else { store.set(false); play(); }
+  });
+
+  // first interaction anywhere starts the music (unless the visitor switched it off this session)
+  const firstTouch = e => {
+    if (btn.contains(e.target)) return;
+    ['pointerdown', 'keydown'].forEach(t => document.removeEventListener(t, firstTouch, true));
+    if (!playing && !store.get()) play();
+  };
+  ['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, firstTouch, true));
+
+  // pause in background tabs, resume on return
+  let resume = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playing) { resume = true; audio.pause(); }
+    else if (!document.hidden && resume) { resume = false; audio.play().catch(() => {}); }
+  });
 })();
